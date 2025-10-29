@@ -122,8 +122,8 @@
                         Informed consent was obtained for the procedure after discussing the potential risks and benefits of the procedure. Infection, Headache, nerve injury all capable of causing serious morbidity or even mortality were discussed.
                     </span><br>
                     <div class="checkbox-group">
-                        <label><input type="radio" name="consent" value="yes"> Yes</label>
-                        <label><input type="radio" name="consent" value="no"> No</label>
+                        <label><input type="radio" name="Consent" value="yes"> Yes</label>
+                        <label><input type="radio" name="Consent" value="no"> No</label>
                     </div>
                 </td>
             </tr>
@@ -137,6 +137,7 @@
                     <select id="anesthesiaType" name="anesthesiaType" required>
                         <option value="">Select...</option>
                         <option value="Local Anesthesia">Local Anesthesia</option>
+                        <option value="Conscious Sedation">Conscious Sedation</option>
                         <option value="General Anesthesia">General Anesthesia</option>
                         <option value="Other">Other</option>
                     </select>
@@ -150,8 +151,8 @@
         <table>
             <tr><th colspan="2">Pressure Measurements</th></tr>
             <tr><td><label for="openingPressure">Opening Pressure (cm H₂O, neutral):</label></td><td><input type="text" id="openingPressure" name="openingPressure" required></td></tr>
-            <tr><td><label for="pressureLyingDown">Pressure on Lying Down (cm H₂O):</label></td><td><input type="text" id="pressureLyingDown" name="pressureLyingDown" required></td></tr>
-            <tr><td><label for="pressureRisingBack">Pressure on Rising Back (cm H₂O, neutral):</label></td><td><input type="text" id="pressureRisingBack" name="pressureRisingBack" required></td></tr>
+            <tr><td><label for="pressureLyingDown">Pressure Lying Down (cm H₂O):</label></td><td><input type="text" id="pressureLyingDown" name="pressureLyingDown" required></td></tr>
+            <tr><td><label for="pressureNeutral">Pressure Returning to Neutral Position (cm H₂O, neutral):</label></td><td><input type="text" id="pressureNeutral" name="pressureNeutral" required></td></tr>
 
             <tr>
                 <td colspan="2">
@@ -183,7 +184,6 @@
             <tr><td><label for="conclusion">Conclusion:</label></td><td><textarea id="conclusion" name="conclusion"></textarea></td></tr>
             <tr><td><label for="impression">Impression:</label></td><td><textarea id="impression" name="impression"></textarea></td></tr>
             <tr><td><label for="signedBy">Signed By:</label></td><td><input type="text" id="signedBy" name="signedBy"></td></tr>
-            <tr><td><label for="ccRecipients">CC Recipients:</label></td><td><textarea id="ccRecipients" name="ccRecipients"></textarea></td></tr>
         </table>
 
         <button type="submit" style="width:200px; margin:20px auto; display:block;">Submit Form</button>
