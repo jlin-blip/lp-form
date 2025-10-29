@@ -63,7 +63,7 @@
             margin-top: 8px;
         }
         button:hover { background-color: #2563eb; }
-        .pressure-row { display: flex; gap: 8px; }
+        .pressure-row { display: flex; gap: 8px; margin-bottom: 6px; }
         .pressure-row input { flex: 1; }
         #pressureContainer { margin-top: 8px; }
     </style>
@@ -157,7 +157,6 @@
                 <td colspan="2">
                     <strong>Other Pressure Measurements at Different Head Positions</strong>
                     <div id="pressureContainer">
-                        <!-- first row -->
                         <div class="pressure-row">
                             <input type="text" name="headPosition[]" placeholder="Head Position" required>
                             <input type="text" name="pressureValue[]" placeholder="Pressure (cm H₂O)" required>
@@ -191,7 +190,7 @@
     </form>
 
     <script>
-        // ----- Add pressure rows -----
+        // Add pressure rows
         document.getElementById('addPressureRow').addEventListener('click', function () {
             const container = document.getElementById('pressureContainer');
             const newRow = document.createElement('div');
@@ -203,10 +202,10 @@
             container.appendChild(newRow);
         });
 
-        // ----- Demo submit handler -----
+        // Demo submit
         document.getElementById('lpForm').addEventListener('submit', function (e) {
             e.preventDefault();
-            alert('Form data ready to be sent to a server (demo only).');
+            alert('Form ready to submit (demo only).');
         });
     </script>
 </body>
