@@ -1,0 +1,117 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Report Form for Spinal Lumbar Puncture</title>
+<style>
+body {
+font-family: 'Helvetica', 'Arial', sans-serif;
+margin: 20px;
+background-color: #f4f7fa;
+color: #333;
+}
+h1 {
+text-align: center;
+color: #1e3a8a;
+font-size: 24px;
+margin-bottom: 20px;
+}
+h2 {
+color: #1e3a8a;
+font-size: 18px;
+margin-top: 15px;
+}
+table {
+width: 100%;
+border-collapse: collapse;
+background-color: #ffffff;
+margin-bottom: 20px;
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+th, td {
+padding: 10px;
+border: 1px solid #e0e7ff;
+text-align: left;
+}
+th {
+background-color: #3b82f6;
+color: white;
+font-weight: bold;
+}
+td input[type="text"], td input[type="date"], td textarea, td select {
+width: 100%;
+padding: 6px;
+box-sizing: border-box;
+border: 1px solid #d1d5db;
+border-radius: 4px;
+}
+td label {
+font-weight: bold;
+margin: 0;
+}
+.consent-label { font-weight: bold; }
+.consent-text { font-weight: normal; }
+button {
+display: block;
+margin: 10px 0;
+padding: 8px 15px;
+background-color: #3b82f6;
+color: white;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+}
+button:hover {
+background-color: #2563eb;
+}
+.pressure-entry input {
+width: 48%;
+display: inline-block;
+margin-right: 2%;
+}
+</style>
+</head>
+<body>
+<h1>Case Report Form for Spinal Lumbar Puncture</h1>
+<form id="lpForm">
+<table class="section">
+<tr><th colspan="2">Patient Information</th></tr>
+<tr><td><label for="patientName">Patient Name:</label></td><td><input type="text" id="patientName" name="patientName"></td></tr>
+<tr><td><label for="phone">Phone:</label></td><td><input type="text" id="phone" name="phone"></td></tr>
+<tr><td><label for="dob">DOB:</label></td><td><input type="date" id="dob" name="dob"></td></tr>
+<tr><td><label for="mrn">E-MRN:</label></td><td><input type="text" id="mrn" name="mrn"></td></tr>
+<tr><td><label for="patientClass">Patient Class:</label></td><td><input type="text" id="patientClass" name="patientClass"></td></tr>
+<tr><td><label for="examDate">Exam Date:</label></td><td><input type="date" id="examDate" name="examDate"></td></tr>
+<tr><td><label for="accession">Accession #:</label></td><td><input type="text" id="accession" name="accession"></td></tr>
+</table>
+        Ordering ProviderName & Address:<textarea id="orderingProvider" name="orderingProvider"></textarea>
+        Procedure DetailsProcedure(s) Performed:Ordering Diagnosis:Reading Physician:Fluoro Time in seconds:Facility:
+        DiagnosesPre Operative Diagnosis:<textarea id="preOpDiagnosis" name="preOpDiagnosis"></textarea>Post Operative Diagnosis:<textarea id="postOpDiagnosis" name="postOpDiagnosis"></textarea>
+        Procedure DescriptionProcedure:<textarea id="procedure" name="procedure"></textarea>Referring Physician:Date of Service:Surgeon:consent:Informed consent was obtained for the procedure after discussing the potential risks and benefits of the procedure. Infection, Headache, nerve injury all capable of causing serious morbidity or even mortality were discussed.
+ Yes  No
+        Anesthesia and MedicationsAnesthesia Type:<select id="anesthesiaType" name="anesthesiaType" required><option value="">Select...</option><option value="Local Anesthesia">Local Anesthesia</option><option value="General Anesthesia">General Anesthesia</option><option value="Other">Other</option></select>Anesthesia Medication:Preop Medications:<textarea id="preopMedications" name="preopMedications"></textarea>
+        Pressure MeasurementsOpening Pressure (cm H2O in neutral position):Pressure on Lying Down (cm H2O):Pressure on Rising Back (cm H2O in neutral position):Other Pressure Measurements at Different Head Positions<button type="button" id="addPressureEntry">Add Another Position</button>
+        CSF CollectionAmount of CSF Collected (cc):Amount of CSF Sent for Testing (cc):
+        Additional DetailsIntroduction:<textarea id="introduction" name="introduction"></textarea>Diagnostic Imaging Findings:<textarea id="diagnosticFindings" name="diagnosticFindings"></textarea>Intervention:<textarea id="intervention" name="intervention"></textarea>Conclusion:<textarea id="conclusion" name="conclusion"></textarea>Impression:<textarea id="impression" name="impression"></textarea>Signed By:CC Recipients:<textarea id="ccRecipients" name="ccRecipients"></textarea>
+<button type="submit">Submit Form</button>
+    
+    <script>
+        // Add new pressure entry dynamically
+        document.getElementById('addPressureEntry').addEventListener('click', function() {
+            const entryDiv = document.createElement('div');
+            entryDiv.className = 'pressure-entry';
+            entryDiv.innerHTML = `
+                
+                
+            `;
+            document.getElementById('pressureEntries').appendChild(entryDiv);
+        });
+
+        // Basic form submission handler (for demo; in real use, connect to a backend)
+        document.getElementById('lpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Form submitted! In a real application, this would send data to a server.');
+        });
+    </script>
+</body>
+</html>
